@@ -542,6 +542,10 @@ html:has(.edgeever-public-share) body.yarl__no_scroll {
   overflow: hidden;
 }
 
+[data-public-share-scroll] {
+  min-height: max(100dvh, var(--public-outline-min-height, 0px));
+}
+
 html.edgeever-mobile-native-editing,
 html.edgeever-mobile-native-editing body,
 html.edgeever-mobile-native-editing #root {
@@ -668,6 +672,10 @@ html[data-edgeever-extension-theme] kbd {
 
 .edgeever-create-memo-split {
   container-type: inline-size;
+}
+
+.edgeever-create-memo-icon {
+  background-image: linear-gradient(135deg, #36d98e, #12c578);
 }
 
 .edgeever-create-memo-split__more-label {
@@ -1396,6 +1404,17 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   color: #1a1d21;
 }
 
+/* Use one local face for both Latin and kana when Windows provides it. */
+@font-face {
+  font-family: "EdgeEver Japanese Heading";
+  src: local("Yu Gothic UI Semibold"), local("YuGothicUI-Semibold");
+  font-weight: 600;
+}
+
+:where(html:not([data-editor-body-font]) .edgeever-editor[data-editor-theme="default"] .ProseMirror) h1:lang(ja) {
+  font-family: "EdgeEver Japanese Heading", var(--edgeever-system-font-family);
+}
+
 .ProseMirror h2 {
   font-size: 1.25em;
   font-weight: 600;
@@ -1768,6 +1787,11 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   background: #f3f5f7;
 }
 
+.ProseMirror [data-leeef-excerpt-timestamp] {
+  font-size: 0.875em;
+  opacity: 0.75;
+}
+
 .ProseMirror :not(pre) > code {
   border: 0;
   border-radius: 4px;
@@ -1991,14 +2015,19 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   border-top: 1px solid var(--memo-content-divider-color);
 }
 
-/* Semantic merge boundaries — stronger than decorative theme hairlines. */
+/* Semantic merge boundaries — soft faded hairline to avoid visual clutter. */
 .ProseMirror hr.edgeever-merge-divider,
 .ProseMirror hr[data-edgeever-merge-divider] {
   margin: var(--memo-content-divider-spacing) 0;
-  height: 0;
+  height: 1px;
   border: 0;
-  border-top: 2px solid var(--memo-content-divider-color);
-  background: transparent;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, currentColor 20%, transparent) 16%,
+    color-mix(in srgb, currentColor 20%, transparent) 84%,
+    transparent
+  );
 }
 
 .ProseMirror img:not(.ProseMirror-separator),
@@ -2382,8 +2411,7 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   bottom: 100%;
 }
 
-.ProseMirror .edgeever-image-gallery:hover > .edgeever-image-gallery__toolbar,
-.ProseMirror .edgeever-image-gallery:focus-within > .edgeever-image-gallery__toolbar {
+.ProseMirror .edgeever-image-gallery__toolbar[data-visible="true"] {
   visibility: visible;
   pointer-events: auto;
 }
@@ -2551,6 +2579,123 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   color: #64748b;
 }
 
+/* Show a borderless monospace H1-H6 level indicator in the left gutter only on the active heading line. */
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"],
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"] {
+  position: relative;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before,
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.5rem);
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--editor-body-font-size, 1rem) * var(--active-heading-line-factor, 1.55));
+  color: rgb(var(--slate-400-rgb) / 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before,
+:root.dark .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  color: rgb(var(--slate-400-rgb) / 0.72);
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h1[data-active-heading="true"]::before {
+  content: "H1";
+  --active-heading-line-factor: 1.92;
+}
+
+.edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+  content: "H2";
+  --active-heading-line-factor: 1.65;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before {
+  content: "H3";
+  --active-heading-line-factor: 1.5525;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before {
+  content: "H4";
+  --active-heading-line-factor: 1.4875;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h5[data-active-heading="true"]::before {
+  content: "H5";
+  --active-heading-line-factor: 1.42;
+}
+
+.edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h6[data-active-heading="true"]::before {
+  content: "H6";
+  --active-heading-line-factor: 1.36;
+}
+
+/* Clear the left accent border in bar heading style. */
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="bar"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+  right: calc(100% + 0.45rem + 4px);
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="bar"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h3[data-active-heading="true"]::before {
+  right: calc(100% + 0.45rem + 3px);
+}
+
+/* Preserve the numbered H2 counter badge while surfacing H2 in its active-only kicker. */
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::after {
+  content: "H2 · SECTION " counter(note-prose-h2, decimal-leading-zero);
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]:last-of-type::after {
+  content: "H2 · SUMMARY";
+}
+
+.edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h4[data-active-heading="true"]::before {
+  top: 1px;
+  --active-heading-line-factor: 1.4;
+}
+
+@media (max-width: 639px) {
+  .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] :is(h1, h3, h4, h5, h6)[data-active-heading="true"]::before,
+  .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+    content: none;
+  }
+}
+
+@media print {
+  .edgeever-editor[data-editor-theme="default"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] :is(h1, h3, h4, h5, h6)[data-active-heading="true"]::before,
+  .edgeever-editor[data-editor-theme="default"]:not([data-note-heading-style="numbered"]) .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::before {
+    content: none !important;
+  }
+
+  .edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]::after {
+    content: "SECTION " counter(note-prose-h2, decimal-leading-zero);
+  }
+
+  .edgeever-editor[data-editor-theme="default"][data-note-heading-style="numbered"] .ProseMirror.edgeever-note-rich-editor.ProseMirror-focused[contenteditable="true"] h2[data-active-heading="true"]:last-of-type::after {
+    content: "SUMMARY";
+  }
+}
+
 /* Custom premium scrollbar style */
 ::-webkit-scrollbar {
   width: 6px;
@@ -2643,6 +2788,21 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   font-size: 1.2rem;
   border-left: 4px solid var(--brand-green);
   padding-left: 0.75rem;
+}
+.markdown-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.markdown-content h5,
+.markdown-content h6 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
 }
 .markdown-content p {
   margin: 0.85rem 0;
@@ -2751,46 +2911,41 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
   table-layout: fixed;
 }
 
-/* Container query responsive column distributions for 1-4 columns */
-.ProseMirror table:has(> colgroup > col:first-child:last-child),
-.markdown-content table:has(> colgroup > col:first-child:last-child) {
-  --mobile-table-column-width: 100cqi;
-}
-
-.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(2)),
-.markdown-content table:has(> colgroup > col:first-child:nth-last-child(2)) {
-  --mobile-table-column-width: 50cqi;
-}
-
-.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(3)),
-.markdown-content table:has(> colgroup > col:first-child:nth-last-child(3)) {
-  --mobile-table-column-width: calc(100cqi / 3);
-}
-
-.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(4)),
-.markdown-content table:has(> colgroup > col:first-child:nth-last-child(4)) {
-  --mobile-table-column-width: 25cqi;
-}
-
-/* For tables with 5+ columns on narrow viewports, expand width and scroll inside tableWrapper */
-.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(n+5)),
-.markdown-content table:has(> colgroup > col:first-child:nth-last-child(n+5)) {
+/* For tables with 9+ columns on narrow viewports, expand width and scroll inside tableWrapper */
+.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(n+9)),
+.markdown-content table:has(> colgroup > col:first-child:nth-last-child(n+9)) {
   width: max-content;
   --mobile-table-column-width: clamp(4.5rem, 24cqi, 12rem);
 }
 
-/* For tables without colgroup (plain markdown or pasted html), allow natural distribution */
+/* Tables with up to 8 columns (or no colgroup): distribute widths by content */
 .ProseMirror table:not(:has(colgroup)),
-.markdown-content table:not(:has(colgroup)) {
+.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(-n+8)),
+.markdown-content table:not(:has(colgroup)),
+.markdown-content table:has(> colgroup > col:first-child:nth-last-child(-n+8)) {
   table-layout: auto;
   width: 100%;
   min-width: 100%;
 }
 
-.ProseMirror table col,
-.markdown-content table col {
-  width: var(--mobile-table-column-width) !important;
-  min-width: var(--mobile-table-column-width) !important;
+.ProseMirror table:not(:has(colgroup)) th,
+.ProseMirror table:not(:has(colgroup)) td,
+.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(-n+8)) th,
+.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(-n+8)) td,
+.markdown-content table:not(:has(colgroup)) th,
+.markdown-content table:not(:has(colgroup)) td,
+.markdown-content table:has(> colgroup > col:first-child:nth-last-child(-n+8)) th,
+.markdown-content table:has(> colgroup > col:first-child:nth-last-child(-n+8)) td {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+
+/* Release colgroup columns from the fixed variable width as well */
+.ProseMirror table:has(> colgroup > col:first-child:nth-last-child(-n+8)) col,
+.markdown-content table:has(> colgroup > col:first-child:nth-last-child(-n+8)) col {
+  width: auto !important;
+  min-width: 0 !important;
 }
 
 .ProseMirror th,
@@ -2852,7 +3007,7 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
 
 .ProseMirror tbody tr:nth-child(even) td,
 .markdown-content tbody tr:nth-child(even) td {
-  background: #f9fafb;
+  background: #f1f5f9;
 }
 
 .ProseMirror tbody tr:hover td,
@@ -2931,7 +3086,7 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
 
 :root.dark .ProseMirror tbody tr:nth-child(even) td,
 :root.dark .markdown-content tbody tr:nth-child(even) td {
-  background: rgb(255 255 255 / 0.02);
+  background: rgb(255 255 255 / 0.06);
 }
 
 :root.dark .ProseMirror tbody tr:hover td,
@@ -3028,7 +3183,10 @@ html[data-edgeever-extension-theme] .edgeever-memo-divider {
 
 :root.dark .markdown-content h1,
 :root.dark .markdown-content h2,
-:root.dark .markdown-content h3 {
+:root.dark .markdown-content h3,
+:root.dark .markdown-content h4,
+:root.dark .markdown-content h5,
+:root.dark .markdown-content h6 {
   color: hsl(var(--foreground));
 }
 

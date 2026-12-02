@@ -76,6 +76,7 @@ import {
   resolveMarkdownModeContent,
 } from "./editor/editor-mode-content";
 import { useEditorMarkdownMode } from "./editor/useEditorMarkdownMode";
+import { ActiveHeadingIndicator } from "./editor/active-heading-indicator";
 import {
   ImageUploadPlaceholderExtension,
   addImageUploadPlaceholder,
@@ -863,12 +864,14 @@ const RichEditorPane = ({
     empty: "",
     close: "",
     untitled: "",
+    locale: "",
   });
   noteLinkSuggestionLabelsRef.current = {
     menu: t("noteLinkPicker.title"),
     empty: t("noteLinkPicker.empty"),
     close: t("noteLinkPicker.close"),
     untitled: t("common.untitledMemo"),
+    locale: i18n.resolvedLanguage ?? i18n.language,
   };
   const noteLinkSuggestionExtensionRef = useRef<ReturnType<typeof createNoteLinkSuggestionExtension> | null>(null);
   if (!noteLinkSuggestionExtensionRef.current) {
@@ -1341,6 +1344,7 @@ const RichEditorPane = ({
         inline: false,
       }),
       ImageUploadPlaceholderExtension,
+      ActiveHeadingIndicator,
       Placeholder.configure({
         placeholder: () => aiSpaceShortcutEnabledRef.current
           ? t("editor.placeholder")
@@ -3125,6 +3129,7 @@ const RichEditorPane = ({
   }, [getMobilePlainTextValue, persistCurrentDraft, tagsText, title]);
 
   const saveMutation = useMutation({
+    networkMode: "always",
     mutationFn: async () => {
       const currentMemo = memoRef.current;
       if (useMarkdownSourceEditor && analyzeMarkdownModeContent(
@@ -5007,7 +5012,7 @@ const RichEditorPane = ({
       {showDocumentOutline ? (
         <div
           ref={setCollapsedOutlineAnchor}
-          className="pointer-events-none absolute top-6 z-10 h-8 w-8"
+          className="pointer-events-none absolute bottom-20 top-6 z-20 flex flex-col items-end"
           style={{ right: editorScrollbarGutter }}
           data-editor-outline-anchor="collapsed"
         />

@@ -1,26 +1,26 @@
 {
-  "version": "2.30.0",
+  "version": "2.37.0",
   "changes": {
     "en-US": [
-      "Repair desktop attachment caching so interrupted downloads cannot leave truncated files or corrupt later previews.",
-      "Fix syncing and displaying merged desktop notes, including missing separators and recovery of content merged by older clients.",
-      "Improve Evernote imports with support for long titles and an optional recovery mode that skips invalid or missing attachments while preserving the remaining note content.",
-      "Reduce loading overhead when opening the workspace, editor, and personal center on Web and desktop.",
-      "Fix desktop local agents confusing background context with the current request and replying with setup acknowledgments."
+      "Added a native Excalidraw whiteboard note type with drawing, auto-save, light/dark theme sync, copy-as-image, and PNG/SVG/Excalidraw import and export on Web and desktop, plus automatic static preview generation and full-text search indexing for viewing on mobile, public shares, and knowledge bases.",
+      "Refined rich-text H1–H6 heading level indicators to appear in the gutter only for the active heading line containing the cursor.",
+      "Fixed / slash command and @ note-mention suggestion lists not scrolling to keep the highlighted item in view during keyboard arrow navigation.",
+      "Fixed HTML fullscreen requests (such as note video player fullscreen) hanging without response in the desktop app.",
+      "Significantly reduced desktop installer, Web bundle, Android APK, and iOS app sizes by pruning unused dependencies, fonts, and native libraries."
     ],
     "zh-CN": [
-      "修复桌面端附件缓存，避免下载中断留下不完整文件或影响后续预览。",
-      "修复桌面端合并笔记的同步与显示，恢复分隔线，并兼容旧版客户端合并的内容。",
-      "改进 Evernote 导入，支持超长标题，并可选择跳过异常或缺失附件以恢复其余笔记内容。",
-      "减少 Web 和桌面端打开工作区、编辑器、个人中心时的加载负担。",
-      "修复桌面端本地 AI 代理将背景信息误当成当前问题、只回复就绪确认的情况。"
+      "新增原生「白板（Excalidraw）」独立笔记类型，支持在 Web 和桌面端绘图、自动保存、跟随明暗主题、复制图片、导入/导出 PNG、SVG 与 .excalidraw，保存时自动生成静态预览图与全文索引，支持在移动端、外链分享与知识库站点查看并通过内部链接跳转。",
+      "优化富文本编辑模式的 H1–H6 标题层级标识，改为仅在当前光标所在标题行的左侧展示，保持正文排版更清爽。",
+      "修复在编辑器中使用 / 命令菜单和 @ 引用笔记列表时，通过键盘上下方向键切换选中项超出可视区域后列表不自动跟随滚动的问题。",
+      "修复桌面端点击笔记视频播放器全屏按钮或进入页面全屏（requestFullscreen）无响应的问题。",
+      "大幅优化桌面端安装包、Web 资源、Android APK 与 iOS 应用体积，精简冗余依赖、字体与本地库以加快下载和启动速度。"
     ],
     "ja": [
-      "デスクトップ版の添付ファイルキャッシュを修正し、中断されたダウンロードによるファイルの欠損やプレビューへの影響を防ぎます。",
-      "デスクトップ版で結合したノートの同期と表示を修正し、区切り線と旧バージョンで結合した内容を復元します。",
-      "Evernoteのインポートで長いタイトルに対応し、不正または欠落した添付ファイルをスキップして残りのノート内容を復元できるようにしました。",
-      "Web版とデスクトップ版で、ワークスペース、エディター、パーソナルセンターを開く際の読み込み負荷を軽減しました。",
-      "デスクトップ版のローカルAIエージェントが背景情報を現在の依頼と取り違え、準備完了の確認だけを返す問題を修正しました。"
+      "ネイティブの Excalidraw ホワイトボードノートを追加しました。Web とデスクトップで描画、自動保存、ライト/ダークテーマ連動、画像コピー、PNG・SVG・Excalidraw のインポート/エクスポートに対応し、保存時に静的プレビューと全文検索インデックスを自動生成してモバイルや公開共有でも閲覧できます。",
+      "リッチテキスト編集時の H1〜H6 見出しレベル表示を、カーソルのある見出し行の左側のみに表示するよう改善しました。",
+      "エディターの / コマンドメニューと @ ノート参照候補リストで、キーボードの上下移動時に選択中の項目へ自動スクロールされない不具合を修正しました。",
+      "デスクトップアプリでノート内の動画フルスクリーンボタンなどの HTML フルスクリーン要求が応答しない不具合を修正しました。",
+      "不要な依存関係・フォント・ネイティブライブラリを整理し、デスクトップインストーラー、Web、Android APK、iOS アプリのサイズを大幅に削減しました。"
     ]
   }
 }
